@@ -1,0 +1,278 @@
+/* =============================================
+   CARD — Carta principal do Pokemon
+   ============================================= */
+
+/* --- Container com perspectiva para efeito 3D --- */
+.pokemon-card {
+  perspective: 1000px;
+  max-width: 380px;
+  margin: 0 auto 2.5rem;
+}
+
+/* --- Face da carta --- */
+.card-inner {
+  border-radius: var(--radius-card);
+  padding: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: transform 0.1s ease;
+  transform-style: preserve-3d;
+}
+
+/* Brilho diagonal */
+.card-inner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, transparent 60%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Textura sutil */
+.card-inner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    transparent,
+    transparent 2px,
+    rgba(255, 255, 255, 0.03) 2px,
+    rgba(255, 255, 255, 0.03) 4px
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* --- HP no topo --- */
+.card-hp {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.5rem;
+  position: relative;
+  z-index: 2;
+}
+
+.card-hp .hp-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  opacity: 0.75;
+}
+
+.card-hp .hp-value {
+  font-size: 1.4rem;
+  font-weight: 900;
+}
+
+/* --- Cabeçalho (nome + tipos) --- */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 0.75rem;
+  position: relative;
+  z-index: 2;
+}
+
+.pokemon-name {
+  font-size: 1.6rem;
+  font-weight: 900;
+  text-transform: capitalize;
+  letter-spacing: 0.5px;
+}
+
+.pokemon-id {
+  font-size: 0.85rem;
+  opacity: 0.65;
+  margin-top: 2px;
+}
+
+.type-badges {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.type-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-badge);
+  background: rgba(255, 255, 255, 0.2);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* --- Área da imagem --- */
+.card-image-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+  margin: 0.75rem 0;
+  padding: 1rem;
+  min-height: 200px;
+  position: relative;
+  z-index: 2;
+}
+
+.card-image-wrap img {
+  max-width: 180px;
+  max-height: 180px;
+  object-fit: contain;
+  filter: var(--shadow-img);
+  transition: transform 0.3s ease;
+}
+
+.card-inner:hover .card-image-wrap img {
+  transform: scale(1.06) translateY(-4px);
+}
+
+/* Botão Shiny */
+.shiny-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: rgba(255, 255, 255, 0.15);
+  border: none;
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 1rem;
+  padding: 0.3rem 0.5rem;
+  cursor: pointer;
+  transition: background 0.2s;
+  z-index: 3;
+}
+
+.shiny-btn:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.shiny-btn.active {
+  background: rgba(255, 215, 0, 0.4);
+}
+
+/* --- Linha de informações (altura / peso / exp) --- */
+.card-info {
+  display: flex;
+  justify-content: space-around;
+  margin: 0.75rem 0;
+  position: relative;
+  z-index: 2;
+}
+
+.info-item {
+  text-align: center;
+}
+
+.info-item .label {
+  font-size: 0.65rem;
+  opacity: 0.65;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.info-item .value {
+  font-size: 1rem;
+  font-weight: 800;
+  margin-top: 2px;
+}
+
+/* --- Atributos (stats) --- */
+.card-stats {
+  position: relative;
+  z-index: 2;
+}
+
+.stats-title {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  opacity: 0.65;
+  margin-bottom: 0.6rem;
+}
+
+.stat-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.45rem;
+}
+
+.stat-name {
+  font-size: 0.65rem;
+  font-weight: 700;
+  opacity: 0.75;
+  width: 32px;
+  flex-shrink: 0;
+}
+
+.stat-num {
+  font-size: 0.75rem;
+  font-weight: 900;
+  width: 28px;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+.stat-bar-bg {
+  flex: 1;
+  height: 7px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.stat-bar-fill {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.8s ease;
+}
+
+/* --- Rodapé da carta (geração + categoria) --- */
+.card-footer {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border-highlight);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.65rem;
+  opacity: 0.6;
+  position: relative;
+  z-index: 2;
+}
+
+/* --- Seção de habilidades --- */
+.abilities-section {
+  max-width: 380px;
+  margin: 0 auto 2.5rem;
+}
+
+.ability-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.ability-tag {
+  background: rgba(168, 85, 247, 0.15);
+  border: 1px solid rgba(168, 85, 247, 0.4);
+  border-radius: var(--radius-badge);
+  padding: 0.4rem 1rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.ability-tag.hidden-ability {
+  border-style: dashed;
+}

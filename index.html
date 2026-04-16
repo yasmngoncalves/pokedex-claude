@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PokeCards</title>
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/card.css" />
+  <link rel="stylesheet" href="css/evolution.css" />
+  <link rel="stylesheet" href="css/types.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════
+       HEADER
+  ════════════════════════════════════ -->
+  <header>
+    <h1>PokeCards</h1>
+    <p>Busque qualquer Pokemon e veja sua carta</p>
+  </header>
+
+  <!-- ═══════════════════════════════════
+       BUSCA
+  ════════════════════════════════════ -->
+  <div class="search-section">
+    <div class="search-box">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Nome ou número do Pokemon..."
+        aria-label="Buscar Pokemon"
+      />
+      <button id="btnSearch" aria-label="Buscar">&#128269;</button>
+    </div>
+
+    <button class="btn-random" id="btnRandom">&#127922; Aleatório</button>
+  </div>
+
+  <!-- Sugestões rápidas -->
+  <div class="suggestions" role="list" aria-label="Sugestões">
+    <span role="listitem" data-pokemon="pikachu">Pikachu</span>
+    <span role="listitem" data-pokemon="charizard">Charizard</span>
+    <span role="listitem" data-pokemon="mewtwo">Mewtwo</span>
+    <span role="listitem" data-pokemon="eevee">Eevee</span>
+    <span role="listitem" data-pokemon="gengar">Gengar</span>
+    <span role="listitem" data-pokemon="lucario">Lucario</span>
+    <span role="listitem" data-pokemon="dragonite">Dragonite</span>
+    <span role="listitem" data-pokemon="snorlax">Snorlax</span>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       LOADER
+  ════════════════════════════════════ -->
+  <div class="loader" id="loader" role="status" aria-label="Carregando">
+    <div class="pokeball"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════
+       ERRO
+  ════════════════════════════════════ -->
+  <p class="error-msg" id="errorMsg" role="alert">
+    &#9888; Pokemon não encontrado. Tente outro nome ou número.
+  </p>
+
+  <!-- ═══════════════════════════════════
+       CONTEÚDO PRINCIPAL
+  ════════════════════════════════════ -->
+  <main class="main-section" id="mainSection">
+
+    <!-- Carta do Pokemon -->
+    <div class="pokemon-card">
+      <div class="card-inner" id="cardInner">
+
+        <div class="card-hp">
+          <span class="hp-label">HP</span>
+          <span class="hp-value" id="cardHp">—</span>
+        </div>
+
+        <div class="card-header">
+          <div>
+            <div class="pokemon-name" id="cardName">—</div>
+            <div class="pokemon-id"   id="cardId">#000</div>
+          </div>
+          <div class="type-badges" id="cardTypes"></div>
+        </div>
+
+        <div class="card-image-wrap">
+          <button class="shiny-btn" id="shinyBtn" aria-label="Alternar versão Shiny">✨</button>
+          <img id="cardImage" src="" alt="Pokemon" />
+        </div>
+
+        <div class="card-info">
+          <div class="info-item">
+            <div class="label">Altura</div>
+            <div class="value" id="cardHeight">—</div>
+          </div>
+          <div class="info-item">
+            <div class="label">Peso</div>
+            <div class="value" id="cardWeight">—</div>
+          </div>
+          <div class="info-item">
+            <div class="label">Exp Base</div>
+            <div class="value" id="cardExp">—</div>
+          </div>
+        </div>
+
+        <div class="card-stats">
+          <div class="stats-title">Atributos</div>
+          <div id="statsContainer"></div>
+        </div>
+
+        <div class="card-footer">
+          <span id="cardGeneration">Gen —</span>
+          <span id="cardCategory">—</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Habilidades -->
+    <section class="abilities-section" id="abilitiesSection">
+      <div class="section-title">Habilidades</div>
+      <div class="ability-tags" id="abilityTags"></div>
+    </section>
+
+    <!-- Cadeia de Evolução -->
+    <section class="evo-section" id="evoSection">
+      <div class="section-title">Cadeia de Evolução</div>
+      <div class="evo-chain" id="evoChain"></div>
+    </section>
+
+  </main>
+
+  <!-- Ordem importa: api → effects → render → main -->
+  <script src="js/api.js"></script>
+  <script src="js/effects.js"></script>
+  <script src="js/render.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

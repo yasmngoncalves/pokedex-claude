@@ -1,0 +1,63 @@
+/* =============================================
+   TYPES — Gradientes e barras de stat por tipo
+   ============================================= */
+
+/* --- Fundo da carta (gradiente por tipo) --- */
+.bg-fire     { background: linear-gradient(135deg, #FF9741, #e55c00); }
+.bg-water    { background: linear-gradient(135deg, #3DC7EF, #0077b6); }
+.bg-grass    { background: linear-gradient(135deg, #74CB48, #2d6a4f); }
+.bg-electric { background: linear-gradient(135deg, #FAE078, #f4a900); color: #333; }
+.bg-psychic  { background: linear-gradient(135deg, #FB8E8E, #c9184a); }
+.bg-ice      { background: linear-gradient(135deg, #96D9D6, #4895ef); }
+.bg-dragon   { background: linear-gradient(135deg, #7038F8, #3a0ca3); }
+.bg-dark     { background: linear-gradient(135deg, #705848, #370617); }
+.bg-fairy    { background: linear-gradient(135deg, #EE99AC, #c77dff); }
+.bg-fighting { background: linear-gradient(135deg, #C03028, #6a040f); }
+.bg-flying   { background: linear-gradient(135deg, #A890F0, #4361ee); }
+.bg-poison   { background: linear-gradient(135deg, #A040A0, #480ca8); }
+.bg-ground   { background: linear-gradient(135deg, #E0C068, #b5838d); }
+.bg-rock     { background: linear-gradient(135deg, #B8A038, #7f5539); }
+.bg-bug      { background: linear-gradient(135deg, #A8B820, #588157); }
+.bg-ghost    { background: linear-gradient(135deg, #705898, #3c096c); }
+.bg-steel    { background: linear-gradient(135deg, #B8B8D0, #778da9); }
+.bg-normal   { background: linear-gradient(135deg, #A8A878, #6c757d); }
+
+/* --- Badge de tipo no card de evolução --- */
+.type-fire     { background: linear-gradient(135deg, #FF9741, #e55c00); }
+.type-water    { background: linear-gradient(135deg, #3DC7EF, #0077b6); }
+.type-grass    { background: linear-gradient(135deg, #74CB48, #2d6a4f); }
+.type-electric { background: linear-gradient(135deg, #FAE078, #f4a900); color: #333 !important; }
+.type-psychic  { background: linear-gradient(135deg, #FB8E8E, #c9184a); }
+.type-ice      { background: linear-gradient(135deg, #96D9D6, #4895ef); }
+.type-dragon   { background: linear-gradient(135deg, #7038F8, #3a0ca3); }
+.type-dark     { background: linear-gradient(135deg, #705848, #370617); }
+.type-fairy    { background: linear-gradient(135deg, #EE99AC, #c77dff); }
+.type-fighting { background: linear-gradient(135deg, #C03028, #6a040f); }
+.type-flying   { background: linear-gradient(135deg, #A890F0, #4361ee); }
+.type-poison   { background: linear-gradient(135deg, #A040A0, #480ca8); }
+.type-ground   { background: linear-gradient(135deg, #E0C068, #b5838d); }
+.type-rock     { background: linear-gradient(135deg, #B8A038, #7f5539); }
+.type-bug      { background: linear-gradient(135deg, #A8B820, #588157); }
+.type-ghost    { background: linear-gradient(135deg, #705898, #3c096c); }
+.type-steel    { background: linear-gradient(135deg, #B8B8D0, #778da9); }
+.type-normal   { background: linear-gradient(135deg, #A8A878, #6c757d); }
+
+/* --- Barra de stat por tipo --- */
+.stat-bar-fire     { background: linear-gradient(to right, #FF9741, #e55c00); }
+.stat-bar-water    { background: linear-gradient(to right, #3DC7EF, #0077b6); }
+.stat-bar-grass    { background: linear-gradient(to right, #74CB48, #2d6a4f); }
+.stat-bar-electric { background: linear-gradient(to right, #FAE078, #f4a900); }
+.stat-bar-psychic  { background: linear-gradient(to right, #FB8E8E, #c9184a); }
+.stat-bar-ice      { background: linear-gradient(to right, #96D9D6, #4895ef); }
+.stat-bar-dragon   { background: linear-gradient(to right, #7038F8, #3a0ca3); }
+.stat-bar-dark     { background: linear-gradient(to right, #705848, #370617); }
+.stat-bar-fairy    { background: linear-gradient(to right, #EE99AC, #c77dff); }
+.stat-bar-fighting { background: linear-gradient(to right, #C03028, #6a040f); }
+.stat-bar-flying   { background: linear-gradient(to right, #A890F0, #4361ee); }
+.stat-bar-poison   { background: linear-gradient(to right, #A040A0, #480ca8); }
+.stat-bar-ground   { background: linear-gradient(to right, #E0C068, #b5838d); }
+.stat-bar-rock     { background: linear-gradient(to right, #B8A038, #7f5539); }
+.stat-bar-bug      { background: linear-gradient(to right, #A8B820, #588157); }
+.stat-bar-ghost    { background: linear-gradient(to right, #705898, #3c096c); }
+.stat-bar-steel    { background: linear-gradient(to right, #B8B8D0, #778da9); }
+.stat-bar-normal   { background: linear-gradient(to right, #A8A878, #6c757d); }

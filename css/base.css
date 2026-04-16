@@ -1,0 +1,52 @@
+/* =============================================
+   BASE — Reset, variáveis CSS e estilos globais
+   ============================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;900&display=swap');
+
+:root {
+  /* Fontes */
+  --font-pixel: 'Press Start 2P', monospace;
+  --font-main: 'Nunito', sans-serif;
+
+  /* Paleta base */
+  --bg-page: #1a1a2e;
+  --bg-card: rgba(255, 255, 255, 0.06);
+  --bg-overlay: rgba(255, 255, 255, 0.08);
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-highlight: rgba(255, 255, 255, 0.15);
+  --text-primary: #ffffff;
+  --text-muted: #aaaaaa;
+  --text-dim: rgba(255, 255, 255, 0.65);
+  --accent: #A855F7;
+  --accent-glow: rgba(168, 85, 247, 0.3);
+
+  /* Sombras */
+  --shadow-card: 0 20px 60px rgba(0, 0, 0, 0.5);
+  --shadow-img: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.4));
+
+  /* Bordas */
+  --radius-card: 24px;
+  --radius-sm: 8px;
+  --radius-pill: 50px;
+  --radius-badge: 20px;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(ellipse at 20% 20%, rgba(106, 17, 203, 0.3) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 80%, rgba(37, 117, 252, 0.3) 0%, transparent 50%);
+  font-family: var(--font-main);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}

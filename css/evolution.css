@@ -1,0 +1,125 @@
+/* =============================================
+   EVOLUTION — Cadeia de evolução
+   ============================================= */
+
+.evo-section {
+  margin: 0 auto;
+}
+
+.evo-section .section-title {
+  text-align: center;
+}
+
+.evo-chain {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* --- Card de evolução --- */
+.evo-card {
+  background: var(--bg-card);
+  border: 2px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 1rem 0.75rem;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.2s, border-color 0.2s, background 0.2s;
+  min-width: 110px;
+  position: relative;
+  overflow: hidden;
+}
+
+.evo-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), transparent);
+  pointer-events: none;
+}
+
+.evo-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(168, 85, 247, 0.6);
+  background: rgba(168, 85, 247, 0.1);
+}
+
+/* Destaca o Pokemon atual */
+.evo-card.current {
+  border-color: var(--accent);
+  background: rgba(168, 85, 247, 0.15);
+  box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.evo-card img {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+.evo-card .evo-name {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  margin-top: 0.4rem;
+}
+
+.evo-card .evo-id {
+  font-size: 0.65rem;
+  opacity: 0.5;
+}
+
+.evo-card .evo-types {
+  display: flex;
+  justify-content: center;
+  gap: 0.3rem;
+  margin-top: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.evo-card .evo-type {
+  font-size: 0.6rem;
+  font-weight: 700;
+  padding: 0.15rem 0.5rem;
+  border-radius: 10px;
+  text-transform: uppercase;
+}
+
+/* --- Seta / gatilho entre evoluções --- */
+.evo-level {
+  font-size: 0.6rem;
+  opacity: 0.5;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+/* --- Mensagem sem evolução --- */
+.evo-empty {
+  opacity: 0.5;
+  font-size: 0.85rem;
+  text-align: center;
+}
+
+/* --- Responsivo --- */
+@media (max-width: 600px) {
+  .evo-chain {
+    gap: 0.3rem;
+  }
+
+  .evo-card {
+    min-width: 90px;
+    padding: 0.75rem 0.5rem;
+  }
+
+  .evo-card img {
+    width: 65px;
+    height: 65px;
+  }
+}
